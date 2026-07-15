@@ -1,0 +1,217 @@
+<meta charset="utf-8">
+<title>Grade de Programação — Futebol Internacional | Agosto 2026</title>
+<style>
+  :root{
+    --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --line:#2a2f3a;
+    --txt:#e8eaed; --muted:#9aa3b2; --accent:#e63946; --pre:#f4a259; --live:#2ec27e;
+    --laliga:#ff6b35; --premier:#38003c; --seriea:#0066b3; --bundes:#d20515; --ligue1:#083b6f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.4 -apple-system,Segoe UI,Roboto,Arial,sans-serif}
+  .wrap{max-width:1100px;margin:0 auto;padding:24px 16px 60px}
+  header h1{margin:0 0 4px;font-size:24px}
+  header p{margin:0;color:var(--muted);font-size:14px}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;margin:16px 0;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;font-size:13px;color:var(--muted)}
+  .legend b{color:var(--txt)}
+  .chip{display:inline-flex;align-items:center;gap:6px}
+  .dot{width:10px;height:10px;border-radius:50%}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+  .filters button{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--txt);padding:7px 14px;border-radius:20px;font-size:13px;font-weight:600}
+  .filters button.active{background:var(--accent);border-color:var(--accent)}
+  .stats{color:var(--muted);font-size:13px;margin:8px 2px 18px}
+  .day{margin:22px 0 8px;font-size:15px;font-weight:700;color:var(--txt);border-bottom:2px solid var(--line);padding-bottom:6px;text-transform:capitalize}
+  table{width:100%;border-collapse:collapse}
+  th,td{padding:9px 10px;text-align:left;font-size:14px;border-bottom:1px solid var(--line);vertical-align:middle}
+  th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+  tr:hover td{background:var(--panel2)}
+  .pre{color:var(--pre);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .live{color:var(--live);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .loc{color:var(--muted);font-size:12px;white-space:nowrap}
+  .lg{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700;color:#fff;white-space:nowrap}
+  .lg.laliga{background:var(--laliga)} .lg.premier{background:var(--premier)}
+  .lg.seriea{background:var(--seriea)} .lg.bundes{background:var(--bundes)} .lg.ligue1{background:var(--ligue1)}
+  .match{font-weight:600}
+  .tag{font-size:10px;color:var(--pre);border:1px solid var(--pre);border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:middle;opacity:.85}
+  .notes{margin-top:30px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:10px;font-size:13px;color:var(--muted)}
+  .notes h3{margin:0 0 8px;color:var(--txt);font-size:14px}
+  .notes li{margin:4px 0}
+  @media(max-width:640px){.loc{display:none}th:nth-child(4),td:nth-child(4){display:none}}
+</style>
+<div class="wrap">
+  <header>
+    <h1>⚽ Grade de Programação — Futebol Internacional</h1>
+    <p>Agosto de 2026 · horários em <b>Brasília (BRT, UTC−3)</b></p>
+  </header>
+
+  <div class="legend">
+    <span class="chip"><span class="dot" style="background:var(--pre)"></span><b>Pré-jogo</b> — começa 40 min antes da bola rolar</span>
+    <span class="chip"><span class="dot" style="background:var(--live)"></span><b>Bola rolando</b> — horário do apito inicial</span>
+    <span class="chip">🕒 Conversão: Espanha/Itália/Alemanha/França −5h · Inglaterra −4h</span>
+  </div>
+
+  <div class="filters" id="filters"></div>
+  <div class="stats" id="stats"></div>
+  <div id="grid"></div>
+
+  <div class="notes">
+    <h3>Observações</h3>
+    <ul>
+      <li><b>La Liga:</b> horários convertidos dos prints (fuso Espanha, CEST → −5h). Jornadas 1, 2 e 3.</li>
+      <li><b>Premier League — Rodada 2 (29/08):</b> a Premier ainda não definiu os horários de TV; todos entram no <em>slot</em> padrão de 15:00 (Inglaterra) = <b>11:00 BR</b>. <span class="tag">provisório</span> — confirmar quando a liga anunciar os anticipos/posticipos.</li>
+      <li><b>Ligue 1 — Jornada 2 (29–30/08):</b> apenas a J1 teve a programação de TV oficializada. Os horários da J2 ainda não foram confirmados pela LFP. Afiches conhecidos: <b>Lille × PSG</b> (30/08) e <b>Monaco × Marseille</b>. Atualizar quando sair a grade oficial da Ligue 1+.</li>
+      <li>Bundesliga: só a Rodada 1 acontece em agosto (28–30/08); o campeonato começa mais tarde por causa da Copa do Mundo 2026.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+const LEAGUES = {
+  laliga:"La Liga", premier:"Premier League", seriea:"Serie A", bundes:"Bundesliga", ligue1:"Ligue 1"
+};
+// loc = país de referência do horário local
+const M = [
+  // ---------- LA LIGA (ESP −5h) ----------
+  ["2026-08-15","laliga","Alavés","Getafe","19:30 ESP","14:30"],
+  ["2026-08-15","laliga","Sevilla","Rayo Vallecano","21:30 ESP","16:30"],
+  ["2026-08-16","laliga","R. Racing Club","Villarreal","17:00 ESP","12:00"],
+  ["2026-08-16","laliga","Espanyol","Levante","19:00 ESP","14:00"],
+  ["2026-08-16","laliga","Celta","Osasuna","21:30 ESP","16:30"],
+  ["2026-08-17","laliga","Dep. La Coruña","Elche","21:00 ESP","16:00"],
+  ["2026-08-19","laliga","Atlético de Madrid","Málaga","21:00 ESP","16:00"],
+  ["2026-08-25","laliga","Valencia","Real Betis","21:00 ESP","16:00"],
+  ["2026-08-26","laliga","Real Madrid","Real Sociedad","21:00 ESP","16:00"],
+  ["2026-08-27","laliga","Barcelona","Athletic Club","21:00 ESP","16:00"],
+  ["2026-08-20","laliga","Rayo Vallecano","Alavés","21:00 ESP","16:00"],
+  ["2026-08-21","laliga","Real Betis","Real Sociedad","21:00 ESP","16:00"],
+  ["2026-08-22","laliga","Athletic Club","Sevilla","17:00 ESP","12:00"],
+  ["2026-08-22","laliga","Valencia","Celta","19:30 ESP","14:30"],
+  ["2026-08-22","laliga","Espanyol","Real Madrid","21:30 ESP","16:30"],
+  ["2026-08-23","laliga","Atlético de Madrid","Villarreal","17:00 ESP","12:00"],
+  ["2026-08-23","laliga","Getafe","R. Racing Club","19:30 ESP","14:30"],
+  ["2026-08-23","laliga","Elche","Barcelona","21:30 ESP","16:30"],
+  ["2026-08-24","laliga","Osasuna","Levante","19:30 ESP","14:30"],
+  ["2026-08-24","laliga","Málaga","Dep. La Coruña","21:30 ESP","16:30"],
+  ["2026-08-28","laliga","R. Racing Club","Elche","19:00 ESP","14:00"],
+  ["2026-08-28","laliga","Alavés","Villarreal","21:30 ESP","16:30"],
+  ["2026-08-29","laliga","Levante","Real Betis","17:00 ESP","12:00"],
+  ["2026-08-29","laliga","Real Sociedad","Espanyol","19:00 ESP","14:00"],
+  ["2026-08-29","laliga","Sevilla","Atlético de Madrid","21:30 ESP","16:30"],
+  ["2026-08-30","laliga","Real Madrid","Málaga","17:00 ESP","12:00"],
+  ["2026-08-30","laliga","Dep. La Coruña","Valencia","19:30 ESP","14:30"],
+  ["2026-08-30","laliga","Celta","Athletic Club","21:30 ESP","16:30"],
+  ["2026-08-31","laliga","Osasuna","Getafe","19:30 ESP","14:30"],
+  ["2026-08-31","laliga","Barcelona","Rayo Vallecano","21:30 ESP","16:30"],
+  // ---------- BUNDESLIGA (ALE −5h) — Rodada 1 ----------
+  ["2026-08-28","bundes","Bayern de Munique","VfB Stuttgart","18:30 ALE","13:30"],
+  ["2026-08-29","bundes","SV Elversberg","Bayer Leverkusen","13:30 ALE","08:30"],
+  ["2026-08-29","bundes","1. FC Köln","TSG Hoffenheim","13:30 ALE","08:30"],
+  ["2026-08-29","bundes","Union Berlin","Eintracht Frankfurt","13:30 ALE","08:30"],
+  ["2026-08-29","bundes","Mainz 05","SC Paderborn","13:30 ALE","08:30"],
+  ["2026-08-29","bundes","RB Leipzig","B. Mönchengladbach","13:30 ALE","08:30"],
+  ["2026-08-29","bundes","Borussia Dortmund","Hamburger SV","16:30 ALE","11:30"],
+  ["2026-08-30","bundes","SC Freiburg","Werder Bremen","13:30 ALE","08:30"],
+  ["2026-08-30","bundes","FC Augsburg","Schalke 04","15:30 ALE","10:30"],
+  // ---------- PREMIER LEAGUE (ING −4h) ----------
+  ["2026-08-21","premier","Arsenal","Coventry City","20:00 ING","16:00"],
+  ["2026-08-22","premier","Hull City","Manchester United","12:30 ING","08:30"],
+  ["2026-08-22","premier","Everton","Crystal Palace","15:00 ING","11:00"],
+  ["2026-08-22","premier","Ipswich Town","Sunderland","15:00 ING","11:00"],
+  ["2026-08-22","premier","Nottingham Forest","Leeds United","15:00 ING","11:00"],
+  ["2026-08-22","premier","Brentford","Tottenham","17:30 ING","13:30"],
+  ["2026-08-23","premier","Brighton","Aston Villa","14:00 ING","10:00"],
+  ["2026-08-23","premier","Manchester City","Bournemouth","14:00 ING","10:00"],
+  ["2026-08-23","premier","Newcastle","Liverpool","16:30 ING","12:30"],
+  ["2026-08-24","premier","Fulham","Chelsea","20:00 ING","16:00"],
+  ["2026-08-29","premier","Bournemouth","Everton","15:00 ING*","11:00","prov"],
+  ["2026-08-29","premier","Aston Villa","Arsenal","15:00 ING*","11:00","prov"],
+  ["2026-08-29","premier","Chelsea","Brighton","15:00 ING*","11:00","prov"],
+  ["2026-08-29","premier","Coventry City","Hull City","15:00 ING*","11:00","prov"],
+  ["2026-08-29","premier","Crystal Palace","Manchester City","15:00 ING*","11:00","prov"],
+  ["2026-08-29","premier","Leeds United","Brentford","15:00 ING*","11:00","prov"],
+  ["2026-08-29","premier","Liverpool","Nottingham Forest","15:00 ING*","11:00","prov"],
+  ["2026-08-29","premier","Manchester United","Ipswich Town","15:00 ING*","11:00","prov"],
+  ["2026-08-29","premier","Sunderland","Fulham","15:00 ING*","11:00","prov"],
+  ["2026-08-29","premier","Tottenham","Newcastle","15:00 ING*","11:00","prov"],
+  // ---------- SERIE A (ITA −5h) ----------
+  ["2026-08-22","seriea","Inter","Monza","18:30 ITA","13:30"],
+  ["2026-08-22","seriea","Udinese","Como","18:30 ITA","13:30"],
+  ["2026-08-22","seriea","Genoa","Napoli","20:45 ITA","15:45"],
+  ["2026-08-22","seriea","Parma","Cagliari","20:45 ITA","15:45"],
+  ["2026-08-23","seriea","Frosinone","Juventus","18:30 ITA","13:30"],
+  ["2026-08-23","seriea","Venezia","Lecce","18:30 ITA","13:30"],
+  ["2026-08-23","seriea","Atalanta","Sassuolo","20:45 ITA","15:45"],
+  ["2026-08-23","seriea","Torino","Milan","20:45 ITA","15:45"],
+  ["2026-08-24","seriea","Bologna","Lazio","18:30 ITA","13:30"],
+  ["2026-08-24","seriea","Roma","Fiorentina","20:45 ITA","15:45"],
+  ["2026-08-28","seriea","Milan","Venezia","20:45 ITA","15:45"],
+  ["2026-08-29","seriea","Fiorentina","Frosinone","18:30 ITA","13:30"],
+  ["2026-08-29","seriea","Monza","Udinese","18:30 ITA","13:30"],
+  ["2026-08-29","seriea","Sassuolo","Torino","18:30 ITA","13:30"],
+  ["2026-08-29","seriea","Juventus","Parma","20:45 ITA","15:45"],
+  ["2026-08-30","seriea","Napoli","Como","18:30 ITA","13:30"],
+  ["2026-08-30","seriea","Cagliari","Inter","20:45 ITA","15:45"],
+  ["2026-08-30","seriea","Lazio","Genoa","20:45 ITA","15:45"],
+  ["2026-08-31","seriea","Lecce","Roma","18:30 ITA","13:30"],
+  ["2026-08-31","seriea","Atalanta","Bologna","20:45 ITA","15:45"],
+  // ---------- LIGUE 1 (FRA −5h) — Jornada 1 ----------
+  ["2026-08-21","ligue1","Marseille","Strasbourg","20:45 FRA","15:45"],
+  ["2026-08-22","ligue1","Lens","Auxerre","17:15 FRA","12:15"],
+  ["2026-08-22","ligue1","Toulouse","Lyon","20:45 FRA","15:45"],
+  ["2026-08-22","ligue1","Le Mans","Brest","20:45 FRA","15:45"],
+  ["2026-08-22","ligue1","Troyes","Paris FC","20:45 FRA","15:45"],
+  ["2026-08-22","ligue1","Nice","Lorient","20:45 FRA","15:45"],
+  ["2026-08-23","ligue1","Angers","Lille","15:00 FRA","10:00"],
+  ["2026-08-23","ligue1","Le Havre","Monaco","17:15 FRA","12:15"],
+  ["2026-08-23","ligue1","PSG","Rennes","20:45 FRA","15:45"],
+];
+
+function sub40(hhmm){
+  let [h,m]=hhmm.split(":").map(Number);
+  let t=h*60+m-40; if(t<0)t+=1440;
+  return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0");
+}
+const WD=["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
+const MO=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+function fmtDay(iso){
+  const d=new Date(iso+"T12:00:00");
+  return WD[d.getDay()]+", "+d.getDate()+" de agosto";
+}
+
+let filter="all";
+function render(){
+  const grid=document.getElementById("grid");
+  let rows=M.filter(r=>filter==="all"||r[1]===filter);
+  rows.sort((a,b)=> a[0]<b[0]?-1:a[0]>b[0]?1: (a[5]<b[5]?-1:a[5]>b[5]?1:0));
+  document.getElementById("stats").textContent=rows.length+" jogos" + (filter==="all"?" · 5 campeonatos":"");
+  let html="", cur="";
+  for(const r of rows){
+    const [date,lg,home,away,loc,br,flag]=r;
+    if(date!==cur){
+      if(cur)html+="</tbody></table>";
+      cur=date;
+      html+=`<div class="day">${fmtDay(date)}</div>`;
+      html+=`<table><thead><tr><th>Pré-jogo</th><th>Bola rolando</th><th>Liga</th><th>Confronto</th><th>Local</th></tr></thead><tbody>`;
+    }
+    const tag=flag==="prov"?`<span class="tag">provisório</span>`:"";
+    html+=`<tr>
+      <td class="pre">${sub40(br)}</td>
+      <td class="live">${br}</td>
+      <td><span class="lg ${lg}">${LEAGUES[lg]}</span></td>
+      <td class="match">${home} <span style="color:var(--muted)">×</span> ${away}${tag}</td>
+      <td class="loc">${loc}</td>
+    </tr>`;
+  }
+  html+="</tbody></table>";
+  grid.innerHTML=html;
+}
+
+const fdiv=document.getElementById("filters");
+const opts=[["all","Todos"],["laliga","La Liga"],["premier","Premier League"],["seriea","Serie A"],["bundes","Bundesliga"],["ligue1","Ligue 1"]];
+opts.forEach(([k,label])=>{
+  const b=document.createElement("button");
+  b.textContent=label; if(k==="all")b.className="active";
+  b.onclick=()=>{filter=k;[...fdiv.children].forEach(c=>c.classList.remove("active"));b.classList.add("active");render();};
+  fdiv.appendChild(b);
+});
+render();
+</script>

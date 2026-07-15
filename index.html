@@ -1,0 +1,286 @@
+<meta charset="utf-8">
+<title>Grade de Programação — Futebol Internacional | Calendário Agosto 2026</title>
+<style>
+  :root{
+    --bg:#0f1115;--panel:#171a21;--line:#262b35;--line2:#1c2028;--txt:#e8eaed;--muted:#8b93a3;--accent:#e63946;
+    --laliga:#ff6b35;--premier:#7b1fa2;--seriea:#0091d5;--bundes:#d20515;--ligue1:#1a8f4c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.35 -apple-system,Segoe UI,Roboto,Arial,sans-serif}
+  .wrap{max-width:1500px;margin:0 auto;padding:18px 14px 60px}
+  .top{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;margin-bottom:8px}
+  h1{margin:0;font-size:20px}
+  .sub{color:var(--muted);font-size:13px}
+  .nav{display:flex;align-items:center;gap:8px}
+  .nav button{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--txt);border-radius:8px;padding:7px 12px;font-size:13px;font-weight:600}
+  .nav button:hover{border-color:var(--accent)}
+  .nav button:disabled{opacity:.35;cursor:default}
+  .wklabel{font-weight:700;min-width:210px;text-align:center}
+  .modes{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-left:4px}
+  .modes button{border:none;border-left:1px solid var(--line);background:var(--panel);color:var(--muted);padding:7px 12px;font-size:12px;font-weight:600;cursor:pointer}
+  .modes button:first-child{border-left:none}
+  .modes button.active{background:var(--accent);color:#fff}
+  .filters{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+  .filters button{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--txt);padding:6px 12px;border-radius:20px;font-size:12px;font-weight:600;display:flex;align-items:center;gap:6px}
+  .filters button.active{background:#20242e;border-color:var(--accent)}
+  .filters .sw{width:10px;height:10px;border-radius:3px}
+  .calwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+  .cal{display:grid;grid-template-columns:52px repeat(7,minmax(150px,1fr));min-width:1120px}
+  .colhead{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:8px 6px;text-align:center;font-size:12px}
+  .colhead .wd{color:var(--muted);text-transform:uppercase;font-size:10px;letter-spacing:.05em}
+  .colhead .dn{font-size:17px;font-weight:700}
+  .colhead.today .dn{color:var(--accent)}
+  .gutcorner{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+  .gut{border-right:1px solid var(--line);position:relative}
+  .gut .hr{height:58px;position:relative}
+  .gut .hr span{position:absolute;top:-7px;right:6px;font-size:10px;color:var(--muted)}
+  .day{position:relative;border-right:1px solid var(--line2)}
+  .day .hr{height:58px;border-bottom:1px solid var(--line2)}
+  .ev{position:absolute;border-radius:6px;overflow:hidden;cursor:default;box-shadow:0 1px 3px rgba(0,0,0,.35);border:1px solid rgba(0,0,0,.25)}
+  .ev .pre{position:absolute;left:0;right:0;top:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.14),rgba(255,255,255,.14) 4px,transparent 4px,transparent 8px);border-bottom:1px dashed rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center}
+  .ev .pre b{font-size:10px;font-weight:800;color:#fff;opacity:.95;letter-spacing:.02em;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+  .ev .game{position:absolute;left:0;right:0;bottom:0;top:0;padding:3px 4px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px}
+  .ev .ko{font-size:11px;font-weight:800;text-shadow:0 1px 1px rgba(0,0,0,.5)}
+  .ev .mt{display:flex;flex-direction:column;align-items:center;line-height:1.12}
+  .ev .tm{font-size:13.5px;font-weight:700;text-shadow:0 1px 2px rgba(0,0,0,.55)}
+  .ev .vs{font-size:10px;font-weight:600;opacity:.85;margin:1px 0;text-shadow:0 1px 1px rgba(0,0,0,.5)}
+  .ev.laliga{background:var(--laliga)} .ev.premier{background:var(--premier)}
+  .ev.seriea{background:var(--seriea)} .ev.bundes{background:var(--bundes)} .ev.ligue1{background:var(--ligue1)}
+  .prov{outline:1px dashed rgba(255,255,255,.7);outline-offset:-3px}
+  .notes{margin-top:22px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:10px;font-size:13px;color:var(--muted)}
+  .notes h3{margin:0 0 6px;color:var(--txt);font-size:14px}
+  .notes li{margin:4px 0}
+</style>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>⚽ Grade de Programação — Futebol Internacional</h1>
+      <div class="sub">Agosto/2026 · horário de <b>Brasília (UTC−3)</b> · bloco = <b>pré-jogo 40'</b> (listrado) + jogo</div>
+    </div>
+    <div class="nav">
+      <button id="prev">‹</button>
+      <span class="wklabel" id="wklabel"></span>
+      <button id="next">›</button>
+      <span class="modes" id="modes">
+        <button data-n="7">Semana</button>
+        <button data-n="3">3 dias</button>
+        <button data-n="1">Dia</button>
+      </span>
+    </div>
+  </div>
+
+  <div class="filters" id="filters"></div>
+  <div class="calwrap"><div class="cal" id="cal"></div></div>
+
+  <div class="notes">
+    <h3>Observações</h3>
+    <ul>
+      <li>Cada bloco vai do <b>início do pré-jogo</b> (40 min antes) até ~2h após o apito. A faixa listrada no topo é o pré-jogo.</li>
+      <li><b>Premier — Rodada 2 (29/08):</b> horários de TV ainda não definidos; todos no slot padrão 11:00 BR (tracejado = <b>provisório</b>).</li>
+      <li><b>Ligue 1 — Jornada 2 (29–30/08):</b> horários não oficializados ainda (afiches: Lille×PSG e Monaco×Marseille) — fora da grade até saírem.</li>
+      <li>Use os filtros por liga para descongestionar os dias cheios (sáb/dom). Passe o mouse sobre o bloco para ver detalhes.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+const LEAGUES={laliga:"La Liga",premier:"Premier League",seriea:"Serie A",bundes:"Bundesliga",ligue1:"Ligue 1"};
+const COLORS={laliga:"#ff6b35",premier:"#7b1fa2",seriea:"#0091d5",bundes:"#d20515",ligue1:"#1a8f4c"};
+// [date, liga, casa, fora, localRef, horaBR, prov?]
+const M=[
+  ["2026-08-15","laliga","Alavés","Getafe","19:30 ESP","14:30"],
+  ["2026-08-15","laliga","Sevilla","Rayo Vallecano","21:30 ESP","16:30"],
+  ["2026-08-16","laliga","R. Racing","Villarreal","17:00 ESP","12:00"],
+  ["2026-08-16","laliga","Espanyol","Levante","19:00 ESP","14:00"],
+  ["2026-08-16","laliga","Celta","Osasuna","21:30 ESP","16:30"],
+  ["2026-08-17","laliga","Dep. La Coruña","Elche","21:00 ESP","16:00"],
+  ["2026-08-19","laliga","Atlético Madrid","Málaga","21:00 ESP","16:00"],
+  ["2026-08-25","laliga","Valencia","Real Betis","21:00 ESP","16:00"],
+  ["2026-08-26","laliga","Real Madrid","Real Sociedad","21:00 ESP","16:00"],
+  ["2026-08-27","laliga","Barcelona","Athletic Club","21:00 ESP","16:00"],
+  ["2026-08-20","laliga","Rayo Vallecano","Alavés","21:00 ESP","16:00"],
+  ["2026-08-21","laliga","Real Betis","Real Sociedad","21:00 ESP","16:00"],
+  ["2026-08-22","laliga","Athletic Club","Sevilla","17:00 ESP","12:00"],
+  ["2026-08-22","laliga","Valencia","Celta","19:30 ESP","14:30"],
+  ["2026-08-22","laliga","Espanyol","Real Madrid","21:30 ESP","16:30"],
+  ["2026-08-23","laliga","Atlético Madrid","Villarreal","17:00 ESP","12:00"],
+  ["2026-08-23","laliga","Getafe","R. Racing","19:30 ESP","14:30"],
+  ["2026-08-23","laliga","Elche","Barcelona","21:30 ESP","16:30"],
+  ["2026-08-24","laliga","Osasuna","Levante","19:30 ESP","14:30"],
+  ["2026-08-24","laliga","Málaga","Dep. La Coruña","21:30 ESP","16:30"],
+  ["2026-08-28","laliga","R. Racing","Elche","19:00 ESP","14:00"],
+  ["2026-08-28","laliga","Alavés","Villarreal","21:30 ESP","16:30"],
+  ["2026-08-29","laliga","Levante","Real Betis","17:00 ESP","12:00"],
+  ["2026-08-29","laliga","Real Sociedad","Espanyol","19:00 ESP","14:00"],
+  ["2026-08-29","laliga","Sevilla","Atlético Madrid","21:30 ESP","16:30"],
+  ["2026-08-30","laliga","Real Madrid","Málaga","17:00 ESP","12:00"],
+  ["2026-08-30","laliga","Dep. La Coruña","Valencia","19:30 ESP","14:30"],
+  ["2026-08-30","laliga","Celta","Athletic Club","21:30 ESP","16:30"],
+  ["2026-08-31","laliga","Osasuna","Getafe","19:30 ESP","14:30"],
+  ["2026-08-31","laliga","Barcelona","Rayo Vallecano","21:30 ESP","16:30"],
+  ["2026-08-28","bundes","Bayern Munique","VfB Stuttgart","18:30 ALE","13:30"],
+  ["2026-08-29","bundes","SV Elversberg","Bayer Leverkusen","13:30 ALE","08:30"],
+  ["2026-08-29","bundes","1. FC Köln","Hoffenheim","13:30 ALE","08:30"],
+  ["2026-08-29","bundes","Union Berlin","E. Frankfurt","13:30 ALE","08:30"],
+  ["2026-08-29","bundes","Mainz 05","SC Paderborn","13:30 ALE","08:30"],
+  ["2026-08-29","bundes","RB Leipzig","Gladbach","13:30 ALE","08:30"],
+  ["2026-08-29","bundes","B. Dortmund","Hamburger SV","16:30 ALE","11:30"],
+  ["2026-08-30","bundes","SC Freiburg","Werder Bremen","13:30 ALE","08:30"],
+  ["2026-08-30","bundes","FC Augsburg","Schalke 04","15:30 ALE","10:30"],
+  ["2026-08-21","premier","Arsenal","Coventry City","20:00 ING","16:00"],
+  ["2026-08-22","premier","Hull City","Man. United","12:30 ING","08:30"],
+  ["2026-08-22","premier","Everton","Crystal Palace","15:00 ING","11:00"],
+  ["2026-08-22","premier","Ipswich Town","Sunderland","15:00 ING","11:00"],
+  ["2026-08-22","premier","Nott. Forest","Leeds United","15:00 ING","11:00"],
+  ["2026-08-22","premier","Brentford","Tottenham","17:30 ING","13:30"],
+  ["2026-08-23","premier","Brighton","Aston Villa","14:00 ING","10:00"],
+  ["2026-08-23","premier","Man. City","Bournemouth","14:00 ING","10:00"],
+  ["2026-08-23","premier","Newcastle","Liverpool","16:30 ING","12:30"],
+  ["2026-08-24","premier","Fulham","Chelsea","20:00 ING","16:00"],
+  ["2026-08-29","premier","Bournemouth","Everton","15:00 ING*","11:00","p"],
+  ["2026-08-29","premier","Aston Villa","Arsenal","15:00 ING*","11:00","p"],
+  ["2026-08-29","premier","Chelsea","Brighton","15:00 ING*","11:00","p"],
+  ["2026-08-29","premier","Coventry City","Hull City","15:00 ING*","11:00","p"],
+  ["2026-08-29","premier","Crystal Palace","Man. City","15:00 ING*","11:00","p"],
+  ["2026-08-29","premier","Leeds United","Brentford","15:00 ING*","11:00","p"],
+  ["2026-08-29","premier","Liverpool","Nott. Forest","15:00 ING*","11:00","p"],
+  ["2026-08-29","premier","Man. United","Ipswich Town","15:00 ING*","11:00","p"],
+  ["2026-08-29","premier","Sunderland","Fulham","15:00 ING*","11:00","p"],
+  ["2026-08-29","premier","Tottenham","Newcastle","15:00 ING*","11:00","p"],
+  ["2026-08-22","seriea","Inter","Monza","18:30 ITA","13:30"],
+  ["2026-08-22","seriea","Udinese","Como","18:30 ITA","13:30"],
+  ["2026-08-22","seriea","Genoa","Napoli","20:45 ITA","15:45"],
+  ["2026-08-22","seriea","Parma","Cagliari","20:45 ITA","15:45"],
+  ["2026-08-23","seriea","Frosinone","Juventus","18:30 ITA","13:30"],
+  ["2026-08-23","seriea","Venezia","Lecce","18:30 ITA","13:30"],
+  ["2026-08-23","seriea","Atalanta","Sassuolo","20:45 ITA","15:45"],
+  ["2026-08-23","seriea","Torino","Milan","20:45 ITA","15:45"],
+  ["2026-08-24","seriea","Bologna","Lazio","18:30 ITA","13:30"],
+  ["2026-08-24","seriea","Roma","Fiorentina","20:45 ITA","15:45"],
+  ["2026-08-28","seriea","Milan","Venezia","20:45 ITA","15:45"],
+  ["2026-08-29","seriea","Fiorentina","Frosinone","18:30 ITA","13:30"],
+  ["2026-08-29","seriea","Monza","Udinese","18:30 ITA","13:30"],
+  ["2026-08-29","seriea","Sassuolo","Torino","18:30 ITA","13:30"],
+  ["2026-08-29","seriea","Juventus","Parma","20:45 ITA","15:45"],
+  ["2026-08-30","seriea","Napoli","Como","18:30 ITA","13:30"],
+  ["2026-08-30","seriea","Cagliari","Inter","20:45 ITA","15:45"],
+  ["2026-08-30","seriea","Lazio","Genoa","20:45 ITA","15:45"],
+  ["2026-08-31","seriea","Lecce","Roma","18:30 ITA","13:30"],
+  ["2026-08-31","seriea","Atalanta","Bologna","20:45 ITA","15:45"],
+  ["2026-08-21","ligue1","Marseille","Strasbourg","20:45 FRA","15:45"],
+  ["2026-08-22","ligue1","Lens","Auxerre","17:15 FRA","12:15"],
+  ["2026-08-22","ligue1","Toulouse","Lyon","20:45 FRA","15:45"],
+  ["2026-08-22","ligue1","Le Mans","Brest","20:45 FRA","15:45"],
+  ["2026-08-22","ligue1","Troyes","Paris FC","20:45 FRA","15:45"],
+  ["2026-08-22","ligue1","Nice","Lorient","20:45 FRA","15:45"],
+  ["2026-08-23","ligue1","Angers","Lille","15:00 FRA","10:00"],
+  ["2026-08-23","ligue1","Le Havre","Monaco","17:15 FRA","12:15"],
+  ["2026-08-23","ligue1","PSG","Rennes","20:45 FRA","15:45"],
+];
+
+const H0=7,H1=20,PXH=58,PRE=40,GAME=120;
+const WD=["DOM","SEG","TER","QUA","QUI","SEX","SÁB"];
+const MESES=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
+const WD_LONG=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+// limites de navegação por modo [primeiro, último] — semana=segundas, 3dias=sextas, dia=avulso
+const BOUNDS={7:["2026-08-10","2026-08-31"],3:["2026-08-14","2026-08-28"],1:["2026-08-15","2026-08-31"]};
+let ndays=7, anchor="2026-08-17", filter="all";
+
+const toMin=t=>{const[a,b]=t.split(":").map(Number);return a*60+b;};
+const fmtMin=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+function addDays(iso,n){const d=new Date(iso+"T12:00:00");d.setDate(d.getDate()+n);return d;}
+function isoOf(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+
+function pack(evs){
+  evs.sort((a,b)=>a.s-b.s||a.e-b.e);
+  let clusters=[],cur=[],end=-1;
+  for(const e of evs){ if(cur.length&&e.s>=end){clusters.push(cur);cur=[];end=-1;} cur.push(e); end=Math.max(end,e.e); }
+  if(cur.length)clusters.push(cur);
+  for(const cl of clusters){
+    const colEnd=[];
+    for(const e of cl){ let c=colEnd.findIndex(x=>x<=e.s); if(c<0){c=colEnd.length;colEnd.push(e.e);}else colEnd[c]=e.e; e.col=c; }
+    for(const e of cl)e.ncols=colEnd.length;
+  }
+}
+
+const clamp=iso=>{const[a,b]=BOUNDS[ndays];return iso<a?a:iso>b?b:iso;};
+// alinha a âncora: semana→segunda-feira, 3 dias→sexta-feira (Sex/Sáb/Dom), dia→sem mudança
+function align(iso){
+  const dow=new Date(iso+"T12:00:00").getDay(); // 0=dom..6=sáb
+  const monOff = dow===0?-6:1-dow;
+  if(ndays===7) return isoOf(addDays(iso,monOff));
+  if(ndays===3) return isoOf(addDays(iso,monOff+4)); // sexta = segunda+4
+  return iso;
+}
+
+function render(){
+  const cal=document.getElementById("cal");
+  const days=[...Array(ndays)].map((_,i)=>isoOf(addDays(anchor,i)));
+  const d0=new Date(days[0]+"T12:00:00"), dL=new Date(days[ndays-1]+"T12:00:00");
+  document.getElementById("wklabel").textContent = ndays===1
+    ? `${WD_LONG[d0.getDay()]}, ${d0.getDate()} ${MESES[d0.getMonth()]}`
+    : `${d0.getDate()} ${MESES[d0.getMonth()]} – ${dL.getDate()} ${MESES[dL.getMonth()]}`;
+  const[lb,ub]=BOUNDS[ndays];
+  document.getElementById("prev").disabled = anchor<=lb;
+  document.getElementById("next").disabled = anchor>=ub;
+  const minw = ndays===7?150 : ndays===3?260 : 560;
+  cal.style.gridTemplateColumns=`52px repeat(${ndays},minmax(${minw}px,1fr))`;
+
+  let html=`<div class="gutcorner"></div>`;
+  days.forEach(iso=>{const d=new Date(iso+"T12:00:00");html+=`<div class="colhead"><div class="wd">${WD[d.getDay()]}</div><div class="dn">${d.getDate()}</div></div>`;});
+  // gutter
+  html+=`<div class="gut">`;
+  for(let h=H0;h<H1;h++)html+=`<div class="hr"><span>${h}h</span></div>`;
+  html+=`</div>`;
+  // days
+  days.forEach(iso=>{
+    let evs=M.filter(r=>r[0]===iso&&(filter==="all"||r[1]===filter)).map(r=>{
+      const ko=toMin(r[5]);return{lg:r[1],home:r[2],away:r[3],loc:r[4],br:r[5],prov:r[6]==="p",ko,s:ko-PRE,e:ko+GAME};
+    });
+    pack(evs);
+    html+=`<div class="day">`;
+    for(let h=H0;h<H1;h++)html+=`<div class="hr"></div>`;
+    for(const e of evs){
+      const top=(e.s-H0*60)/60*PXH, hgt=(e.e-e.s)/60*PXH, preH=PRE/60*PXH;
+      const w=100/e.ncols, left=e.col*w;
+      const tip=`${LEAGUES[e.lg]} — ${e.home} × ${e.away}\nPré-jogo ${fmtMin(e.s)} · Bola rola ${e.br} (${e.loc})${e.prov?"\n[horário provisório]":""}`;
+      html+=`<div class="ev ${e.lg}${e.prov?" prov":""}" title="${tip}" style="top:${top}px;height:${hgt}px;left:calc(${left}% + 1px);width:calc(${w}% - 2px)">
+        <div class="pre" style="height:${preH}px"><b>PRÉ ${fmtMin(e.s)}</b></div>
+        <div class="game" style="top:${preH}px">
+          <div class="ko">▶ ${e.br}</div>
+          <div class="mt"><span class="tm">${e.home}</span><span class="vs">×</span><span class="tm">${e.away}</span></div>
+        </div>
+      </div>`;
+    }
+    html+=`</div>`;
+  });
+  cal.innerHTML=html;
+}
+
+// filtros
+const fdiv=document.getElementById("filters");
+[["all","Todos","#e63946"],...Object.keys(LEAGUES).map(k=>[k,LEAGUES[k],COLORS[k]])].forEach(([k,label,c])=>{
+  const b=document.createElement("button");
+  b.innerHTML=`<span class="sw" style="background:${c}"></span>${label}`;
+  if(k==="all")b.classList.add("active");
+  b.onclick=()=>{filter=k;[...fdiv.children].forEach(x=>x.classList.remove("active"));b.classList.add("active");render();};
+  fdiv.appendChild(b);
+});
+// dia anda 1 dia; semana e 3-dias pulam a semana inteira (7 dias), mantendo o alinhamento
+const step=()=>ndays===1?1:7;
+document.getElementById("prev").onclick=()=>{anchor=clamp(isoOf(addDays(anchor,-step())));render();};
+document.getElementById("next").onclick=()=>{anchor=clamp(isoOf(addDays(anchor, step())));render();};
+
+const mdiv=document.getElementById("modes");
+[...mdiv.children].forEach(b=>{
+  if(+b.dataset.n===ndays)b.classList.add("active");
+  b.onclick=()=>{
+    ndays=+b.dataset.n;
+    anchor=clamp(align(anchor));
+    [...mdiv.children].forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");
+    render();
+  };
+});
+render();
+</script>
